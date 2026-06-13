@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day Discipline Tracker</title>
+    <link rel="icon" href="{{ url_for('static', filename='icon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon.png') }}">
+    <style>
+        /* Same CSS as before */
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #121212; color: #e0e0e0; padding: 20px; display: flex; justify-content: center; }
+        .container { background-color: #1e1e1e; max-width: 500px; width: 100%; padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.6); }
+        h1 { text-align: center; color: #4CAF50; margin-bottom: 5px; font-size: 24px; }
+        .quote { text-align: center; font-style: italic; color: #888; font-size: 14px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #333; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #bbb; }
+        input[type="date"], select, textarea, input[type="file"] { width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #fff; box-sizing: border-box; }
+        textarea { resize: vertical; min-height: 80px; }
+        .checkbox-group { display: flex; align-items: center; background-color: #2c2c2c; padding: 12px; border-radius: 6px; margin-bottom: 10px; border: 1px solid #444; }
+        .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; margin-right: 15px; accent-color: #4CAF50; cursor: pointer; }
+        button { width: 100%; padding: 15px; background-color: #4CAF50; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { background-color: #45a049; }
+        .success-msg { background-color: rgba(76, 175, 80, 0.2); color: #4CAF50; padding: 15px; border-radius: 6px; text-align: center; margin-bottom: 20px; font-weight: bold; border: 1px solid #4CAF50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mission: 1 June to 1 July</h1>
+        <div class="quote">"Apne sapne ke piche bhago. Ye 30 din decide karenge tum aage kya banoge."</div>
+
+        <!-- Note the method="POST" and enctype here. This is crucial for sending images and data to Python -->
+        <form action="/" method="POST" enctype="multipart/form-data">
+            
+            {% if success %}
+            <div class="success-msg">Record saved for today! Tumne wada nibhaya. Kal wapas aana! 🔥</div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="date">Today's Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <label>Daily Goals Achieved?</label>
+            <div class="checkbox-group">
+                <input type="checkbox" id="study" name="study" value="Yes">
+                <label for="study">Self Study (4 Hours) 📚</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="english" name="english" value="Yes">
+                <label for="english">English Speaking (15 Mins) 🗣️</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="gym" name="gym" value="Yes">
+                <label for="gym">Gym / Exercise 💪</label>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="food">How was your diet today?</label>
+                <select id="food" name="food" required>
+                    <option value="" disabled selected>Select an option...</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Average">Average</option>
+                    <option value="Poor">Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="screentime">Upload Screen Time Screenshot</label>
+                <input type="file" id="screentime" name="screentime" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label for="journal">Today's Progress & Thoughts</label>
+                <textarea id="journal" name="journal" placeholder="Aaj kya padha? Koi negativity toh nahi aayi?" required></textarea>
+            </div>
+
+            <button type="submit">Submit Today's Record</button>
+        </form>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/dashboard" style="background-color: #3b82f6; color: white; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; width: 90%;">📊 View History & Progress</a>
+        </div>
+    </div>
+    
+    <script>
+        // Set today's date automatically
+        if(!document.getElementById('date').value) {
+            document.getElementById('date').valueAsDate = new Date();
+        }
+    </script>
+</body>
+</html>
