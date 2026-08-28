@@ -10,7 +10,7 @@ A full-stack web application designed to log daily habits, track productivity, a
 ## 📌 Project Overview
 This application goes beyond basic habit tracking by analyzing the correlation between different lifestyle factors (like diet) and overall productivity. By calculating consistency rates and identifying failure points, the system generates dynamic "AI Insights" to help users optimize their daily routines.
 
-## ✨ Key Features
+## ✨ Key Features...
 * **🧠 Automated AI Insights:** Analyzes the SQLite database to find correlations (e.g., detecting if a "Poor" diet consistently leads to missed study sessions) and generates personalized alerts.
 * **📊 Visual Dashboard:** Dynamically renders productivity scores, consistency percentages, and historical graphs using Flask's HTML templating.
 * **💾 Relational Database:** Utilizes `tracker.db` (SQLite) for persistent, lightweight data storage of user logs and metrics.
